@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolutionSetu</title>
+    <!-- Tailwind CSS from CDN for modern, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for a clean, formal typeface -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Define the custom fonts for a classy look */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .title-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /*
+            Custom CSS for the text animation.
+            This animation reveals the text letter by letter and then stays.
+        */
+        .typing-animation {
+            animation: typing 4s steps(22, end) forwards; /* 'forwards' makes the final state persist */
+            overflow: hidden;
+            white-space: nowrap;
+            width: 0;
+            border-right: .15em solid #E5E7EB; /* The cursor effect */
+        }
+        
+        /* Keyframes for the typing effect */
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        /* Keyframes for the blinking cursor */
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #E5E7EB; }
+        }
+        
+        /* Keyframes for a subtle fade-in effect for other elements */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fade-in-up 1s ease-out forwards;
+        }
+
+        /* The blinking cursor is applied after the typing animation is done */
+        .typing-animation:not(.no-blink) {
+            animation: typing 4s steps(22, end) forwards, blink-caret .75s step-end infinite 4s;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-950 to-indigo-950 min-h-screen flex items-center justify-center text-gray-100 p-4">
+    <!-- Main content container -->
+    <div class="text-center p-8 md:p-12 lg:p-16 rounded-3xl shadow-2xl bg-white bg-opacity-5 backdrop-filter backdrop-blur-lg border border-gray-700 border-opacity-50 max-w-2xl mx-auto transition-all duration-500 ease-in-out hover:shadow-3xl">
+        <!-- Animated Project Title -->
+        <h1 class="title-font text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 tracking-wide pb-2 typing-animation">
+            SolutionSetu
+        </h1>
+
+        <!-- Subheading for context -->
+        <p class="text-base md:text-xl text-gray-300 mt-4 max-w-xl mx-auto opacity-0 fade-in-up" style="animation-delay: 4.5s;">
+            Your gateway to innovative and formal solutions.
+        </p>
+
+        <!-- Login Button -->
+        <a href="login.html" class="inline-block mt-8 px-10 py-4 bg-gray-200 text-indigo-950 font-bold text-lg rounded-full shadow-lg hover:bg-white transition-all duration-300 ease-in-out transform hover:scale-105 opacity-0 fade-in-up" style="animation-delay: 5s;">
+            Login
+        </a>
+    </div>
+</body>
+</html>
